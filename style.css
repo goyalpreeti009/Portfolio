@@ -1,0 +1,106 @@
+/* Metric Strip */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.metric-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.metric-num {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.metric-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.section-num {
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    margin-right: 0.4rem;
+}
+
+.project-type {
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Expandable API Specs */
+.project-spec {
+    margin-bottom: 1.25rem;
+    background-color: #0b0f17;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.85rem;
+}
+
+.project-spec summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 500;
+    user-select: none;
+}
+
+.spec-content {
+    margin-top: 0.75rem;
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.8;
+}
+
+.spec-content code {
+    color: #f8fafc;
+    background-color: #1e293b;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+}
+
+/* Stats Card & LeetCode Widget */
+.stats-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.stats-sub {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.widget-wrapper {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+}
+
+.leetcode-widget {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.contact-primary {
+    border-color: var(--accent);
+    color: var(--accent);
+}
