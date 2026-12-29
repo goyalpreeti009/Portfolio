@@ -1,210 +1,357 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Preeti Goyal | Software Development Engineer</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preeti Goyal | Edge AI &amp; Robotics</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- Devicon for crisp tech logos -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 </head>
 <body>
 
-    <!-- Header Navigation -->
+    <!-- Space-Coded Animated Starfield Background -->
+    <canvas id="space-bg" aria-hidden="true"></canvas>
+    <!-- Floating Astronaut in Background -->
+<div class="astronaut-wrapper" aria-hidden="true">
+    <svg class="astronaut-svg" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tether cord -->
+        <path d="M 35 190 Q 10 140, 48 110 T 72 95" fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="2" stroke-dasharray="4 4"/>
+        <!-- Backpack -->
+        <rect x="64" y="72" width="22" height="54" rx="8" fill="#64748b"/>
+        <rect x="68" y="80" width="10" height="14" rx="2" fill="#38bdf8" opacity="0.8"/>
+        <!-- Legs -->
+        <path d="M 88 128 L 72 172 Q 69 180 78 183 L 88 186 L 102 138 Z" fill="#e2e8f0"/>
+        <path d="M 112 128 L 132 168 Q 136 176 127 180 L 116 184 L 100 138 Z" fill="#cbd5e1"/>
+        <!-- Boots -->
+        <rect x="68" y="176" width="22" height="12" rx="5" transform="rotate(14 79 182)" fill="#38bdf8"/>
+        <rect x="114" y="173" width="22" height="12" rx="5" transform="rotate(-18 125 179)" fill="#38bdf8"/>
+        <!-- Torso -->
+        <rect x="78" y="70" width="48" height="62" rx="18" fill="#f8fafc"/>
+        <!-- Chest Panel -->
+        <rect x="90" y="86" width="24" height="18" rx="4" fill="#0f172a"/>
+        <circle cx="96" cy="95" r="2.5" fill="#10b981"/>
+        <circle cx="103" cy="95" r="2.5" fill="#38bdf8"/>
+        <rect x="108" y="92" width="4" height="6" rx="1" fill="#818cf8"/>
+        <!-- Arms -->
+        <path d="M 78 82 Q 52 72 44 52" fill="none" stroke="#e2e8f0" stroke-width="15" stroke-linecap="round"/>
+        <circle cx="43" cy="50" r="8" fill="#38bdf8"/>
+        <path d="M 126 84 Q 152 96 158 118" fill="none" stroke="#cbd5e1" stroke-width="15" stroke-linecap="round"/>
+        <circle cx="159" cy="120" r="8" fill="#38bdf8"/>
+        <!-- Helmet -->
+        <circle cx="102" cy="48" r="29" fill="#f8fafc"/>
+        <!-- Visor -->
+        <ellipse cx="107" cy="48" rx="20" ry="17" fill="#0b1120"/>
+        <!-- Visor Reflection -->
+        <path d="M 96 38 Q 108 32 119 42" fill="none" stroke="rgba(56,189,248,0.75)" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="117" cy="53" r="2.5" fill="rgba(255,255,255,0.45)"/>
+    </svg>
+</div>
+
+    <!-- Navbar -->
     <header class="header">
         <div class="container nav-container">
-            <a href="#" class="logo">Preeti Goyal<span class="dot">.</span></a>
-            <nav>
+            <a href="#" class="logo">
+                <span class="logo-mark">&lt;P/&gt;</span> Preeti Goyal<span class="dot">.</span>
+            </a>
+            <nav class="nav-right">
                 <ul class="nav-links">
                     <li><a href="#about">About</a></li>
-                    <li><a href="#metrics">Stats</a></li>
-                    <li><a href="#skills">Stack</a></li>
+                    <li><a href="#skills">Skills</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
+                <!-- Sliding Sun/Moon Toggle -->
+                <label class="theme-switch" aria-label="Toggle dark and light mode">
+                    <input type="checkbox" id="theme-toggle" />
+                    <span class="slider">
+                        <span class="icon sun">☀️</span>
+                        <span class="icon moon">🌙</span>
+                    </span>
+                </label>
             </nav>
         </div>
     </header>
 
     <main class="container">
+
         <!-- Hero Section -->
-        <section class="hero-section">
-            <div class="status-badge">
-                <span class="status-dot"></span> Open to SDE Internships (Summer 2026 / 2027)
-            </div>
-            <h1 class="hero-title">Software Development Engineer <br><span class="gradient-text">Backend & Distributed Systems</span></h1>
-            <p class="hero-bio">
-                Computer Science undergraduate architecting robust, type-safe REST APIs and microservices using <strong>Java & Spring Boot</strong>. Strong grounding in <strong>Data Structures, Algorithms, and Relational Database Internals</strong>.
-            </p>
-            <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary">Featured Work</a>
-                <a href="https://github.com/goyalpreeti009" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub ↗</a>
-                <a href="https://leetcode.com/u/pretty_code/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LeetCode ↗</a>
-                <a href="mailto:your-email@gmail.com" class="btn btn-secondary">Resume / Inquire ↗</a>
-            </div>
-        </section>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    Building edge AI software with open source
+                </div>
+                <h1 class="hero-title">Hi, I am <span class="gradient-text">Preeti Goyal.</span></h1>
+                <p class="typewriter-line">
+                    <span id="typewriter"></span><span class="cursor">_</span>
+                </p>
+                <p class="hero-sub">
+                    Open to research, Edge AI, and robotics open-source collaboration.
+                </p>
 
-        <!-- Engineering Metrics Strip -->
-        <section id="metrics" class="section">
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <span class="metric-num">Core Java</span>
-                    <span class="metric-label">Primary Stack (OOP, Collections, Streams)</span>
-                </div>
-                <div class="metric-card">
-                    <span class="metric-num">Spring Boot 3</span>
-                    <span class="metric-label">REST APIs, JPA, Modular Architecture</span>
-                </div>
-                <div class="metric-card">
-                    <span class="metric-num">Relational DB</span>
-                    <span class="metric-label">PostgreSQL / MySQL Schema Design</span>
-                </div>
-                <div class="metric-card">
-                    <span class="metric-num">DSA Focused</span>
-                    <span class="metric-label">Algorithmic Optimization & Problem Solving</span>
+                <!-- Social Icons Row (Aayush-style) -->
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">My Projects</a>
+                    <div class="social-icons">
+                        <a href="https://github.com/goyalpreeti009" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub" aria-label="GitHub">
+                            <i class="devicon-github-original"></i>
+                        </a>
+                        <a href="https://leetcode.com/u/pretty_code/" target="_blank" rel="noopener noreferrer" class="social-btn" title="LeetCode" aria-label="LeetCode">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn" aria-label="LinkedIn">
+                            <i class="devicon-linkedin-plain"></i>
+                        </a>
+                        <a href="mailto:your-email@gmail.com" class="social-btn" title="Email" aria-label="Email">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Technical Stack -->
+        <!-- About Section -->
+        <section id="about" class="section">
+            <span class="section-eyebrow">About Me</span>
+            <h2 class="section-title">Introduction.</h2>
+
+            <div class="about-text">
+                <p>
+                    I'm a 2nd-year Computer Science &amp; Engineering (AI/ML) student focused on bridging embedded hardware, Edge AI, and reliable backend software. I enjoy taking prototypes from concept to working, low-cost systems that run offline in the real world.
+                </p>
+                <p>
+                    Alongside building autonomous robotics and computer vision pipelines, I actively contribute to open-source tooling and practice Data Structures &amp; Algorithms to write clean, efficient C++ and Java code.
+                </p>
+                <p>
+                    Always open to research collaborations, Edge AI software development, and robotics open-source projects.
+                </p>
+            </div>
+
+            <!-- 3 Tiltable Role Cards -->
+            <div class="roles-grid">
+                <div class="role-card tilt-card">
+                    <div class="role-icon">🤖</div>
+                    <h3>Edge AI &amp; Robotics</h3>
+                    <p>ESP32-CAM, YOLOv8 quantization, OpenVINO, and offline edge vision pipelines.</p>
+                </div>
+                <div class="role-card tilt-card">
+                    <div class="role-icon">⚡</div>
+                    <h3>Open Source Contributor</h3>
+                    <p>Bug fixes, testing, and documentation improvements across AI &amp; developer tooling.</p>
+                </div>
+                <div class="role-card tilt-card">
+                    <div class="role-icon">💻</div>
+                    <h3>Software &amp; Backend</h3>
+                    <p>Java, Spring Boot REST APIs, relational databases, and C++ problem solving.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section with Logos -->
         <section id="skills" class="section">
-            <h2 class="section-title"><span class="section-num">01.</span> Core Technologies & Tooling</h2>
-            <div class="tech-grid">
-                <span class="tech-tag">Java 17/21</span>
-                <span class="tech-tag">Spring Boot 3</span>
-                <span class="tech-tag">Spring Data JPA / Hibernate</span>
-                <span class="tech-tag">PostgreSQL</span>
-                <span class="tech-tag">MySQL</span>
-                <span class="tech-tag">RESTful API Design</span>
-                <span class="tech-tag">Data Structures & Algorithms</span>
-                <span class="tech-tag">Object-Oriented Design (OOD)</span>
-                <span class="tech-tag">Git & GitHub</span>
-                <span class="tech-tag">Maven / Gradle</span>
-                <span class="tech-tag">Postman</span>
-                <span class="tech-tag">C++</span>
+            <span class="section-eyebrow">My Skills</span>
+            <h2 class="section-title">Tech Stack.</h2>
+
+            <div class="skills-group">
+                <h3 class="skills-subtitle">Technical Languages</h3>
+                <div class="logo-grid">
+                    <div class="skill-tile"><i class="devicon-python-plain colored"></i><span>Python</span></div>
+                    <div class="skill-tile"><i class="devicon-cplusplus-plain colored"></i><span>C++</span></div>
+                    <div class="skill-tile"><i class="devicon-java-plain colored"></i><span>Java</span></div>
+                    <div class="skill-tile"><i class="devicon-html5-plain colored"></i><span>HTML5</span></div>
+                    <div class="skill-tile"><i class="devicon-css3-plain colored"></i><span>CSS3</span></div>
+                    <div class="skill-tile"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
+                    <div class="skill-tile"><i class="devicon-postgresql-plain colored"></i><span>SQL</span></div>
+                </div>
+            </div>
+
+            <div class="skills-group">
+                <h3 class="skills-subtitle">Technologies, AI &amp; Tooling</h3>
+                <div class="logo-grid">
+                    <div class="skill-tile"><i class="devicon-opencv-plain colored"></i><span>OpenVINO / CV</span></div>
+                    <div class="skill-tile"><i class="devicon-spring-original colored"></i><span>Spring Boot</span></div>
+                    <div class="skill-tile"><i class="devicon-hibernate-plain colored"></i><span>JPA / Hibernate</span></div>
+                    <div class="skill-tile"><i class="devicon-mysql-plain colored"></i><span>MySQL</span></div>
+                    <div class="skill-tile"><i class="devicon-streamlit-plain colored"></i><span>Streamlit</span></div>
+                    <div class="skill-tile"><i class="devicon-arduino-plain colored"></i><span>ESP32 / IoT</span></div>
+                    <div class="skill-tile"><i class="devicon-git-plain colored"></i><span>Git</span></div>
+                    <div class="skill-tile"><i class="devicon-github-original"></i><span>GitHub</span></div>
+                    <div class="skill-tile"><i class="devicon-pytest-plain colored"></i><span>pytest</span></div>
+                </div>
             </div>
         </section>
 
-        <!-- Featured Projects -->
+        <!-- Projects Section -->
         <section id="projects" class="section">
-            <h2 class="section-title"><span class="section-num">02.</span> Featured Engineering Projects</h2>
-            <div class="projects-list">
+            <span class="section-eyebrow">What I Made</span>
+            <h2 class="section-title">Projects.</h2>
 
-                <!-- Project 1 -->
+            <div class="projects-grid">
+
+                <article class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <span class="project-type">Edge AI &amp; Robotics</span>
+                            <h3 class="project-name">Krishiveer &amp; Unnati Rover</h3>
+                        </div>
+                        <a href="https://github.com/goyalpreeti009" target="_blank" rel="noopener noreferrer" class="project-link" title="GitHub">
+                            <i class="devicon-github-original"></i> ↗
+                        </a>
+                    </div>
+                    <p class="project-desc">
+                        Low-cost autonomous agricultural rover and offline edge-AI advisory ecosystem integrating ESP32-CAM vision streaming in Access Point mode with Modbus NPK and soil moisture sensors. Theme Winner at Sustain-A-Thon 2.0.
+                    </p>
+                    <div class="project-tags">
+                        <span class="mini-tag">ESP32-CAM</span>
+                        <span class="mini-tag">IoT</span>
+                        <span class="mini-tag">Edge AI</span>
+                        <span class="mini-tag">Fusion 360</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <span class="project-type">Computer Vision</span>
+                            <h3 class="project-name">ASL Hand-Sign Detection</h3>
+                        </div>
+                        <a href="https://github.com/goyalpreeti009/asl-hand-sign-detection" target="_blank" rel="noopener noreferrer" class="project-link" title="GitHub">
+                            <i class="devicon-github-original"></i> ↗
+                        </a>
+                    </div>
+                    <p class="project-desc">
+                        Real-time American Sign Language hand-sign detection pipeline trained and deployed with Ultralytics YOLOv8 for accurate frame-by-frame gesture recognition.
+                    </p>
+                    <div class="project-tags">
+                        <span class="mini-tag">Python</span>
+                        <span class="mini-tag">YOLOv8</span>
+                        <span class="mini-tag">Computer Vision</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <span class="project-type">Developer Tooling</span>
+                            <h3 class="project-name">GitHub Codebase QA Assistant</h3>
+                        </div>
+                        <a href="https://github.com/goyalpreeti009/github-codebase-assistant" target="_blank" rel="noopener noreferrer" class="project-link" title="GitHub">
+                            <i class="devicon-github-original"></i> ↗
+                        </a>
+                    </div>
+                    <p class="project-desc">
+                        Streamlit-based assistant that lets developers query and understand GitHub repositories quickly using interactive Q&amp;A workflows.
+                    </p>
+                    <div class="project-tags">
+                        <span class="mini-tag">Python</span>
+                        <span class="mini-tag">Streamlit</span>
+                        <span class="mini-tag">AI</span>
+                    </div>
+                </article>
+
                 <article class="project-card">
                     <div class="project-header">
                         <div>
                             <span class="project-type">Backend Service</span>
                             <h3 class="project-name">Student Management REST API</h3>
                         </div>
-                        <a href="https://github.com/goyalpreeti009" target="_blank" rel="noopener noreferrer" class="project-link">View Repo ↗</a>
+                        <a href="https://github.com/goyalpreeti009" target="_blank" rel="noopener noreferrer" class="project-link" title="GitHub">
+                            <i class="devicon-github-original"></i> ↗
+                        </a>
                     </div>
-                    
-                    <div class="project-body">
-                        <div class="project-detail">
-                            <span class="detail-label">Problem:</span>
-                            <p class="detail-text">Campus academic records lacked a centralized, type-safe API for transactional CRUD operations and structured course-student mappings.</p>
-                        </div>
-                        <div class="project-detail">
-                            <span class="detail-label">Solution:</span>
-                            <p class="detail-text">Architected a layered Spring Boot application using Controller-Service-Repository patterns. Implemented global exception handlers, input DTO validation, and automated JPA entity mapping to ensure zero data anomalies.</p>
-                        </div>
-                    </div>
-
-                    <!-- Expandable API Spec -->
+                    <p class="project-desc">
+                        Layered Spring Boot API built with Controller–Service–Repository architecture, DTO validation, global exception handling, and JPA entity mapping for transactional academic CRUD operations.
+                    </p>
                     <details class="project-spec">
-                        <summary>View Architecture & API Contract</summary>
+                        <summary>View API Contract</summary>
                         <div class="spec-content">
-                            <code>POST /api/v1/students</code> &mdash; Register student with payload validation<br>
-                            <code>GET  /api/v1/students/{id}</code> &mdash; Query entity with custom 404 handler<br>
-                            <code>PUT  /api/v1/students/{id}</code> &mdash; Transactional field update<br>
-                            <code>DELETE /api/v1/students/{id}</code> &mdash; Safe soft/hard cascade delete
+                            <code>POST   /api/v1/students</code> — Register student with validation<br />
+                            <code>GET    /api/v1/students/{id}</code> — Fetch entity with 404 handler<br />
+                            <code>PUT    /api/v1/students/{id}</code> — Transactional update<br />
+                            <code>DELETE /api/v1/students/{id}</code> — Cascade delete
                         </div>
                     </details>
-
                     <div class="project-tags">
                         <span class="mini-tag">Java 17</span>
                         <span class="mini-tag">Spring Boot 3</span>
-                        <span class="mini-tag">Spring Data JPA</span>
+                        <span class="mini-tag">JPA</span>
                         <span class="mini-tag">PostgreSQL</span>
-                        <span class="mini-tag">REST APIs</span>
-                    </div>
-                </article>
-
-                <!-- Project 2 -->
-                <article class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <span class="project-type">Algorithms & Core Systems</span>
-                            <h3 class="project-name">Algorithmic Problem Solutions & Design Patterns</h3>
-                        </div>
-                        <a href="https://leetcode.com/u/pretty_code/" target="_blank" rel="noopener noreferrer" class="project-link">LeetCode ↗</a>
-                    </div>
-                    
-                    <div class="project-body">
-                        <div class="project-detail">
-                            <span class="detail-label">Scope:</span>
-                            <p class="detail-text">Engineered modular, idiomatic Java implementations across standard data structures (Binary Trees, Graphs, Hash Maps, Priority Queues) with strict boundary testing.</p>
-                        </div>
-                        <div class="project-detail">
-                            <span class="detail-label">Focus:</span>
-                            <p class="detail-text">Optimizing algorithmic time and space complexities (targeting O(N) and O(log N) runtime bounds) while adhering to production-level clean code standards.</p>
-                        </div>
-                    </div>
-
-                    <div class="project-tags">
-                        <span class="mini-tag">Data Structures</span>
-                        <span class="mini-tag">Algorithms</span>
-                        <span class="mini-tag">Time/Space Optimization</span>
-                        <span class="mini-tag">Java Collections</span>
                     </div>
                 </article>
 
             </div>
         </section>
 
-        <!-- Live Coding Analytics Widget -->
-        <section class="section">
-            <h2 class="section-title"><span class="section-num">03.</span> Problem Solving Activity</h2>
-            <div class="stats-card">
-                <p class="stats-sub">Live LeetCode metrics & track record:</p>
-                <div class="widget-wrapper">
-                    <img src="https://leetcard.jacoblin.cool/pretty_code?theme=nord&font=Inter" alt="Preeti Goyal LeetCode Activity" class="leetcode-widget" loading="lazy">
-                </div>
-            </div>
-        </section>
+        <!-- Real-Time Activity Section -->
+<section id="activity" class="section">
+    <span class="section-eyebrow">Consistency</span>
+    <h2 class="section-title">Live Coding Activity.</h2>
 
-        <!-- About & Background -->
-        <section id="about" class="section">
-            <h2 class="section-title"><span class="section-num">04.</span> About Me</h2>
-            <div class="about-card">
-                <p>
-                    I am a 2nd-year Computer Science Engineering student focused on the mechanics of backend engineering, relational schema design, and algorithmic problem-solving.
-                </p>
-                <p class="about-sub">
-                    I treat programming as a discipline of correctness, maintainability, and clean architecture. Currently gearing preparation towards <strong>Software Development Engineer (SDE) Intern</strong> tracks at Big Tech and product engineering organizations.
-                </p>
+    <div class="activity-grid">
+        <!-- LeetCode Live Card -->
+        <div class="activity-card">
+            <div class="activity-header">
+                <h3>LeetCode Progress</h3>
+                <a href="https://leetcode.com/u/preety_code/" target="_blank" rel="noopener noreferrer" class="project-link">
+                    @pretty_code ↗
+                </a>
             </div>
-        </section>
+            <div class="widget-box">
+                <img
+    id="leetcode-card"
+    src="https://leetcard.jacoblin.cool/preety_code?theme=unicorn&font=Inter&ext=activity"
+    alt="Preeti Goyal Live LeetCode Activity"
+    class="widget-img"
+    loading="lazy"
+/>
+            </div>
+        </div>
+
+        <!-- GitHub Live Commits Card -->
+        <div class="activity-card">
+            <div class="activity-header">
+                <h3>GitHub Commits &amp; Contributions</h3>
+                <a href="https://github.com/goyalpreeti009" target="_blank" rel="noopener noreferrer" class="project-link">
+                    @goyalpreeti009 ↗
+                </a>
+            </div>
+            <div class="widget-box github-box">
+                <img
+                    id="github-chart"
+                    src="https://ghchart.rshah.org/38bdf8/goyalpreeti009"
+                    alt="Preeti Goyal GitHub Contribution Graph"
+                    class="widget-img"
+                    loading="lazy"
+                />
+            </div>
+        </div>
+    </div>
+</section>
 
         <!-- Contact Section -->
         <section id="contact" class="section contact-section">
-            <h2 class="section-title"><span class="section-num">05.</span> Let's Connect</h2>
-            <p class="contact-desc">Open to discussions regarding SDE internship opportunities, backend collaborations, and systems engineering:</p>
+            <span class="section-eyebrow">Get In Touch</span>
+            <h2 class="section-title">Let's Connect.</h2>
+            <p class="contact-desc">
+                Open to research collaborations, Edge AI software development, and robotics open-source projects.
+            </p>
             <div class="contact-links">
-                <a href="https://github.com/goyalpreeti009" target="_blank" rel="noopener noreferrer" class="contact-btn">GitHub Profile</a>
-                <a href="https://leetcode.com/u/pretty_code/" target="_blank" rel="noopener noreferrer" class="contact-btn">LeetCode Profile</a>
-                <a href="mailto:your-email@gmail.com" class="contact-btn contact-primary">Send Email</a>
+                <a href="https://github.com/goyalpreeti009" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Profile ↗</a>
+                <a href="https://leetcode.com/u/pretty_code/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LeetCode Profile ↗</a>
+                <a href="mailto:your-email@gmail.com" class="btn btn-primary">Send Email</a>
             </div>
         </section>
+
     </main>
 
-    <!-- Footer -->
     <footer class="footer">
-        <p>&copy; 2026 Preeti Goyal. Built with clean, accessible HTML5 & modern CSS.</p>
+        <p>&copy; 2026 Preeti Goyal. Built with clean HTML, CSS &amp; JS.</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
